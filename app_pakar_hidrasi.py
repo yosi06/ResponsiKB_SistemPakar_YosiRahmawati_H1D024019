@@ -1,7 +1,8 @@
 from flask import Flask, render_template, request, session
 import os
 
-app = Flask(__name__)
+BASEDIR = os.path.dirname(os.path.abspath(__file__))
+app = Flask(__name__, template_folder=os.path.join(BASEDIR, 'templates'))
 app.secret_key = 'secret_key_sistem_pakar_hidrasi_2024'
 
 questions = [
@@ -346,4 +347,4 @@ def diagnose():
                          jawaban=jawaban)
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5003)
+    app.run(debug=True, port=5003)
