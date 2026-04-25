@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pakar Hidrasi Tubuh | Rekomendasi Cairan</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #E8F4F0 0%, #D0E6DF 100%);
+            min-height: 100vh;
+            color: #1A3A32;
+        }
+
+        :root {
+            --primary: #1E6F5C;
+            --primary-dark: #0F4C40;
+            --primary-light: #9ED5C7;
+            --primary-soft: #E6F3F0;
+            --accent: #F4A261;
+            --accent-dark: #E76F51;
+            --gray-600: #4A6A6A;
+            --gray-400: #8AAEAE;
+            --white: #FFFFFF;
+            --border: #C5DEDE;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem 1.5rem;
+            background: var(--white);
+            border-radius: 32px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .header h1 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--gray-600);
+            font-size: 0.85rem;
+        }
+
+        .badge-method {
+            background: var(--primary-soft);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            color: var(--primary);
+            margin-top: 0.8rem;
+        }
+
+        .progress-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 0.7rem 1.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .progress-text {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-card {
+            background: var(--white);
+            border-radius: 28px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            border: 1px solid var(--border);
+        }
+
+        .question-number {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.2rem;
+            background: #FAFDFC;
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            border-color: var(--primary-light);
+            background: var(--primary-soft);
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .option input {
+            margin-right: 1rem;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .option span {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn-nav {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .btn-prev {
+            background: var(--gray-400);
+            color: white;
+        }
+
+        .btn-next, .btn-submit {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-submit.hidden {
+            display: none;
+        }
+
+        .error-box {
+            background: #FEF2F2;
+            border-left: 4px solid var(--accent-dark);
+            padding: 1rem;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: var(--accent-dark);
+        }
+
+        @media (max-width: 600px) {
+            .question-card { padding: 1.2rem; }
+            .question-text { font-size: 1rem; }
+            .btn-nav { padding: 0.6rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-tint"></i> Sistem Pakar Hidrasi Tubuh</h1>
+            <p>Rekomendasi pemenuhan kebutuhan cairan tubuh berdasarkan tingkat hidrasi</p>
+            <div class="badge-method">
+                <i class="fas fa-brain"></i> Metode Forward Chaining | IF-THEN Rules
+            </div>
+        </div>
+
+        {% if error %}
+        <div class="error-box">
+            <i class="fas fa-exclamation-triangle"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        <form id="diagnoseForm" method="POST" action="/diagnose">
+            <div class="progress-container">
+                <span class="progress-text" id="progressText">Pertanyaan 1 dari 20</span>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            </div>
+
+            <div id="questionsContainer">
+                {% for q in questions %}
+                <div class="question-card" id="question_{{ q.id }}">
+                    <div class="question-number">PERTANYAAN {{ q.id }} DARI 20</div>
+                    <div class="question-text">{{ q.text }}</div>
+                    <div class="options">
+                        {% for opt in q.options %}
+                        <label class="option">
+                            <input type="radio" name="{{ q.id }}" value="{{ opt.value }}" required>
+                            <span>{{ opt.text }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="navigation">
+                <button type="button" class="btn-nav btn-prev" id="prevBtn" onclick="changeQuestion(-1)">← Sebelumnya</button>
+                <button type="button" class="btn-nav btn-next" id="nextBtn" onclick="changeQuestion(1)">Selanjutnya →</button>
+                <button type="submit" class="btn-nav btn-submit" id="submitBtn">Analisis Sekarang</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let currentQuestion = 1;
+        const totalQuestions = 20;
+        const answers = {};
+
+        function updateProgress() {
+            const progress = (currentQuestion / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').innerHTML = `Pertanyaan ${currentQuestion} dari ${totalQuestions}`;
+        }
+
+        function checkAnswerSelected() {
+            const selected = document.querySelector(`input[name="${currentQuestion}"]:checked`);
+            return selected !== null;
+        }
+
+        function checkAllAnswered() {
+            for (let i = 1; i <= totalQuestions; i++) {
+                const selected = document.querySelector(`input[name="${i}"]:checked`);
+                if (!selected) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (currentQuestion === 1) {
+                prevBtn.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'inline-block';
+            }
+            
+            if (currentQuestion === totalQuestions) {
+                nextBtn.style.display = 'none';
+                submitBtn.classList.remove('hidden');
+                submitBtn.disabled = !checkAllAnswered();
+            } else {
+                nextBtn.style.display = 'inline-block';
+                submitBtn.classList.add('hidden');
+                const isAnswered = checkAnswerSelected();
+                nextBtn.disabled = !isAnswered;
+            }
+        }
+
+        function showQuestion(n) {
+            for (let i = 1; i <= totalQuestions; i++) {
+                const qDiv = document.getElementById(`question_${i}`);
+                if (qDiv) qDiv.style.display = i === n ? 'block' : 'none';
+            }
+            currentQuestion = n;
+            updateProgress();
+            updateButtons();
+        }
+
+        function changeQuestion(delta) {
+            const newQuestion = currentQuestion + delta;
+            if (newQuestion >= 1 && newQuestion <= totalQuestions) {
+                showQuestion(newQuestion);
+            }
+        }
+
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const questionId = this.name;
+                answers[questionId] = this.value;
+                
+                const parentDiv = this.closest('.question-card');
+                const options = parentDiv.querySelectorAll('.option');
+                options.forEach(opt => opt.classList.remove('selected'));
+                this.closest('.option').classList.add('selected');
+                
+                updateButtons();
+            });
+        });
+
+        document.getElementById('diagnoseForm').addEventListener('submit', function(e) {
+            if (!checkAllAnswered()) {
+                e.preventDefault();
+                alert('Silakan jawab semua pertanyaan terlebih dahulu!');
+                return false;
+            }
+        });
+
+        document.getElementById('submitBtn').classList.add('hidden');
+        showQuestion(1);
+    </script>
+</body>
+</html>
